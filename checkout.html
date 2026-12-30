@@ -304,6 +304,36 @@
           createdAt: serverTimestamp()
         });
 
+        // Telegram-এ অর্ডারের মেসেজ পাঠানো
+        const BOT_TOKEN = "9176601433:AAGiKRfIlEZWRNqaRvtzzkh_pdmhXfFl0X8";
+        const CHAT_ID = "6481244861";
+
+        const itemListText = cart
+          .map(i => `• ${i.name} (×${i.qty}) = ${i.price * i.qty}৳`)
+          .join('\n');
+
+        const tgMessage =
+          `🛒 নতুন অর্ডার এসেছে! (Chill Organic)\n\n` +
+          `👤 নাম: ${name}\n` +
+          `📞 ফোন: ${phone}\n` +
+          `📍 ঠিকানা: ${address}\n\n` +
+          `📦 প্রোডাক্ট:\n${itemListText}\n\n` +
+          `🚚 ডেলিভারি চার্জ: ${deliveryCharge}৳\n` +
+          `💰 সর্বমোট বিল: ${total}৳`;
+
+        try {
+          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: CHAT_ID,
+              text: tgMessage
+            })
+          });
+        } catch (tgErr) {
+          console.error("Telegram notification error:", tgErr);
+        }
+
         alert("ধন্যবাদ, " + name + "! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।");
         localStorage.removeItem('chill_cart');
         window.location.href = "index.html";
