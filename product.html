@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chill খাঁটি মরিচ গুঁড়া - বিস্তারিত</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="container header-flex">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-leaf leaf-icon"></i> <span>Chill</span>
+      </a>
+      <div class="header-icons">
+        <a href="index.html" title="হোম"><i class="fa-solid fa-house"></i></a>
+        <a href="javascript:void(0)" onclick="toggleCart()" class="cart-icon" title="কার্ট">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Details Section -->
+  <main class="container product-detail-wrapper">
+    <div class="product-detail-grid">
+      <!-- Product Image -->
+      <div class="product-detail-img">
+        <img src="https://placehold.co/450x450/fff/d32f2f?text=Chill+Chili+Powder" alt="Chill খাঁটি মরিচ গুঁড়া">
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-detail-info">
+        <p class="breadcrumb"><a href="index.html">হোম</a> / মরিচ গুঁড়া</p>
+        <h1>Chill খাঁটি মরিচ গুঁড়া (২৫০ গ্রাম)</h1>
+        <p class="detail-price">২২০৳</p>
+        <div class="rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <span>(৫.০ রেটিং)</span>
+        </div>
+
+        <p class="short-desc">
+          সরাসরি বাছাই করা লাল মরিচ থেকে নিজস্ব তত্ত্বাবধানে কোনো প্রকার কৃত্রিম রং বা কেমিক্যাল ছাড়াই তৈরি করা হয় Chill-এর খাঁটি মরিচ গুঁড়া। ১০০% হালাল ও প্রাকৃতিক।
+        </p>
+
+        <!-- Quantity & Buttons -->
+        <div class="qty-row">
+          <div class="qty-box">
+            <button onclick="changeQty(-1)">-</button>
+            <input type="text" id="prod-qty" value="1" readonly>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+          <a href="checkout.html" class="btn-buy full-btn">অর্ডার করুন (BUY NOW)</a>
+        </div>
+
+        <div class="action-btns">
+          <button class="btn-dark full-btn" onclick="addToCart('Chill খাঁটি মরিচ গুঁড়া ২৫০ গ্রাম', 220)">
+            <i class="fa-solid fa-cart-shopping"></i> কার্টে যোগ করুন
+          </button>
+          <a href="https://wa.me/8801859837164?text=আমি+Chill+খাঁটি+মরিচ+গুঁড়া+২৫০+গ্রাম+অর্ডার+করতে+চাই" target="_blank" class="btn-whatsapp full-btn">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp এ অর্ডার করুন
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description Box -->
+    <div class="description-box">
+      <h3>পণ্যের বিস্তারিত বিবরণ</h3>
+      <ul>
+        <li>১০০% খাঁটি ও প্রাকৃতিক লাল মরিচের গুঁড়া।</li>
+        <li>কোনো কৃত্রিম রং, প্রিজারভেটিভ বা ভেজাল নেই।</li>
+        <li>তরকারিতে দারুণ লাল রং ও ঝাল স্বাদ নিয়ে আসে।</li>
+        <li>ওজন: ২৫০ গ্রাম (এয়ারটাইট ও হালাল প্যাকেজিং)।</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>আপনার কার্ট</h3>
+      <button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-msg">আপনার কার্ট বর্তমানে খালি।</p>
+    </div>
+    <div class="cart-footer">
+      <div class="subtotal">মোট: <span id="cart-subtotal">0৳</span></div>
+      <a href="checkout.html" class="btn-checkout">চেকআউট করুন</a>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <div class="mobile-bottom-nav">
+    <a href="#"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    <a href="index.html"><i class="fa-solid fa-store"></i><span>Shop</span></a>
+    <a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="checkout.html"><i class="fa-solid fa-cart-shopping"></i><span>Checkout</span></a>
+    <a href="account.html"><i class="fa-regular fa-user"></i><span>Account</span></a>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script>
+    function changeQty(val) {
+      let input = document.getElementById('prod-qty');
+      let current = parseInt(input.value);
+      if (current + val >= 1) input.value = current + val;
+    }
+  </script>
+</body>
+</html>

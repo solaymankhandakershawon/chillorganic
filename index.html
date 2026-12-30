@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chill Organic - ১০০% খাঁটি ও প্রাকৃতিক মসলা</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="container header-flex">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Chill Organic Logo">
+      </a>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" onkeyup="searchProducts()" placeholder="আপনার প্রয়োজনীয় মসলা খুঁজুন...">
+        <button onclick="searchProducts()"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="header-icons">
+        <a href="javascript:void(0)" class="cart-icon" onclick="toggleCart()">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Functional Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="javascript:void(0)" onclick="renderProducts('')">হোম</a></li>
+        <li><a href="javascript:void(0)" onclick="renderProducts('')">সব মসলা</a></li>
+        <li><a href="javascript:void(0)" onclick="renderProducts('মরিচ')">মরিচ গুঁড়া</a></li>
+        <li><a href="javascript:void(0)" onclick="renderProducts('হলুদ')">হলুদ গুঁড়া</a></li>
+        <li><a href="javascript:void(0)" onclick="renderProducts('লবণ')">পাহাড়ি লবণ</a></li>
+        <li><a href="checkout.html">অর্ডার ট্র্যাক</a></li>
+        <li><a href="#contact-footer">যোগাযোগ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Products Section -->
+  <main class="container section-block">
+    <h2 class="section-title">আমাদের স্টকে থাকা প্রোডাক্টসমূহ</h2>
+    <div class="top-selling-grid" id="product-list">
+      <!-- JavaScript থেকে প্রোডাক্ট লোড হবে -->
+    </div>
+  </main>
+
+  <!-- Contact Footer -->
+  <footer id="contact-footer" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>Chill Organic</h3>
+        <p>১০০% খাঁটি ও প্রাকৃতিক পাহাড়ি মসলা সরাসরি আপনার রান্নাঘরে। কোনো কৃত্রিম রং বা কেমিক্যাল ছাড়া সম্পূর্ণ স্বাস্থ্যসম্মত।</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="renderProducts('')">হোম</a></li>
+          <li><a href="javascript:void(0)" onclick="renderProducts('হলুদ')">হলুদ গুঁড়া</a></li>
+          <li><a href="javascript:void(0)" onclick="renderProducts('মরিচ')">মরিচ গুঁড়া</a></li>
+          <li><a href="checkout.html">অর্ডার ও চেকআউট</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ করুন</h4>
+        <p><i class="fa-solid fa-location-dot"></i> কুমিল্লা, বাংলাদেশ</p>
+        <p><i class="fa-solid fa-phone"></i> +880 1859837164</p>
+        <p><i class="fa-solid fa-envelope"></i> info@chillorganic.com</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; ২০২৬ Chill Organic. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>আপনার কার্ট</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-msg">আপনার কার্ট বর্তমানে খালি।</p>
+    </div>
+    <div class="cart-footer">
+      <div class="subtotal">
+        <span>সর্বমোট:</span>
+        <span id="cart-subtotal">0৳</span>
+      </div>
+      <a href="checkout.html" class="btn-checkout">চেকআউট করুন</a>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <a href="javascript:void(0)" class="active" onclick="renderProducts('')">
+      <i class="fa-solid fa-house"></i>
+      <span>হোম</span>
+    </a>
+    <a href="javascript:void(0)" onclick="renderProducts('হলুদ')">
+      <i class="fa-solid fa-mortar-pestle"></i>
+      <span>মসলা</span>
+    </a>
+    <a href="javascript:void(0)" onclick="toggleCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>কার্ট</span>
+    </a>
+    <a href="#contact-footer">
+      <i class="fa-solid fa-phone"></i>
+      <span>যোগাযোগ</span>
+    </a>
+  </nav>
+
+<script type="module" src="js/script.js"></script>
+</body>
+</html>
